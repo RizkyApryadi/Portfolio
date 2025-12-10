@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Rizky Apryadi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --background-color: #fff;
+      --Text-color: #555;
+      --title-color: #000;
+      --box-shadow-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .dark-theme {
+      --background-color: #121212;
+      --Text-color: #fff;
+      --title-color: #fff;
+      --box-shadow-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--Text-color);
+      transition: background 0.8s, color 0.8s;
+    }
+
+    header {
+      position: relative;
+      width: 100%;
+      padding: 20px 5%;
+      background-color: var(--background-color);
+      box-shadow: 0 4px 8px var(--box-shadow-color);
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .nav-logo h1 {
+      font-size: 2rem;
+      color: var(--Text-color);
+      font-weight: 600;
+    }
+
+    nav .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 10px;
+    }
+
+    .nav-links .link a {
+      position: relative;
+      text-decoration: none;
+      color: var(--Text-color);
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 15px 15px;
+    }
+
+    .nav-links .link a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--Text-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links .link a:hover::after {
+      width: 100%;
+    }
+
+    .toggle-btn {
+      background-color: gray;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 40px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background-color: black;
+    }
+
+    .toggle-btn img {
+      width: 25px;
+      margin-left: 10px;
+    }
+
+    .home {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60vh;
+      gap: 20px;
+      padding: 20px 5%;
+      color: var(--Text-color);
+      flex-wrap: wrap;
+    }
+
+    .home-detail {
+      max-width: 50%;
+    }
+
+    .home-detail h1 {
+      font-size: 2.5rem;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .home-detail h1 span {
+      color: #4badf4;
+    }
+
+    .home-detail h2 {
+      font-size: 1.8rem;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 10px;
+    }
+
+    .home-detail p {
+      margin: 15px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #4864ff;
+      border: none;
+      border-radius: 45px;
+      box-shadow: 0 5px 15px rgba(72, 100, 255, 0.4);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: #4badf4;
+      box-shadow: 0 5px 15px rgba(75, 173, 244, 0.4);
+    }
+
+    .home-img {
+      width: 100%;
+      max-width: 450px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .home-img img {
+      width: 130%;
+      max-width: 600px;
+      height: auto;
+      position: relative;
+      transform: translateY(-10%);
+      left: -20%;
+      z-index: 10;
+    }
+
+    /* Dark Theme Customization */
+    .dark-theme .about-me {
+      background-color: #121212;
+      color: #fff;
+    }
+
+    @media (max-width: 1024px) {
+      nav .nav-logo h1 {
+        font-size: 1.5rem;
+      }
+
+      .toggle-btn {
+        width: 130px;
+        height: 35px;
+        font-size: 0.9rem;
+      }
+
+      .toggle-btn img {
+        width: 20px;
+        margin-left: 8px;
+      }
+
+      .nav-links .link a {
+        font-size: 0.95rem;
+        padding: 12px 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 4%;
+      }
+
+      nav .nav-logo h1 {
+        font-size: 1.3rem;
+      }
+
+      .toggle-btn {
+        width: 120px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+
+      .toggle-btn img {
+        width: 18px;
+        margin-left: 6px;
+      }
+
+      .nav-links {
+        gap: 5px;
+      }
+
+      .nav-links .link a {
+        font-size: 0.85rem;
+        padding: 10px 8px;
+        margin-left: 0;
+      }
+
+      .home {
+        flex-direction: column;
+        height: auto;
+        padding: 20px 4%;
+        gap: 15px;
+      }
+
+      .home-detail {
+        max-width: 100%;
+      }
+
+      .home-detail h1 {
+        font-size: 1.7rem;
+      }
+
+      .home-detail h2 {
+        font-size: 1.2rem;
+      }
+
+      .home-detail p {
+        font-size: 0.9rem;
+      }
+
+      .hirae-me {
+        justify-content: center;
+        margin-left: 0 !important;
+      }
+
+      .home-img img {
+        width: 100%;
+        left: 0;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 12px 3%;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      nav .nav-logo h1 {
+        font-size: 1.1rem;
+      }
+
+      .toggle-btn {
+        width: 110px;
+        height: 30px;
+        font-size: 0.75rem;
+        padding: 8px 12px;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 3px;
+        justify-content: center;
+      }
+
+      .nav-links .link a {
+        font-size: 0.75rem;
+        padding: 8px 6px;
+      }
+
+      .home {
+        padding: 15px 3%;
+      }
+
+      .home-detail h1 {
+        font-size: 1.3rem;
+        line-height: 1.2;
+      }
+
+      .home-detail h2 {
+        font-size: 1rem;
+      }
+
+      .home-detail p {
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+
+      .hirae-me {
+        width: 100%;
+      }
+
+      .hirae-me a {
+        width: 40px !important;
+        height: 40px !important;
+      }
+
+      .hirae-me svg {
+        width: 18px !important;
+        height: 18px !important;
+      }
+    }
+
+    hr {
+      border: 1px solid var(--box-shadow-color);
+      /* Default color for light mode */
+      transition: border-color 0.8s;
+    }
+
+    .dark-theme hr {
+      border-color: #fff;
+      /* White border for dark mode */
+    }
+
+
+    /* Efek hover pada elemen dalam div */
+    .tech-item {
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+
+    /* Efek saat kursor mendekat pada item */
+    .tech-item:hover {
+      background-color: white;
+      /* Ganti latar belakang menjadi putih */
+      color: black;
+      /* Teks tetap terlihat dengan warna hitam */
+    }
+
+    /* Gambar tetap terlihat */
+    .tech-item img {
+      transition: opacity 0.3s ease;
+    }
+
+    /* Efek gambar saat hover */
+    .tech-item:hover img {
+      opacity: 0.8;
+      /* Memberikan efek transparansi pada gambar */
+    }
+
+    /* Ketika berada dalam mode gelap */
+    .dark .tech-item:hover {
+      background-color: white;
+      /* Ganti latar belakang menjadi putih */
+      color: white;
+      /* Ubah teks menjadi putih dalam mode gelap */
+    }
+
+    @media (max-width: 1024px) {
+      .flex.justify-center.items-center.space-x-10 {
+        gap: 2rem !important;
+        flex-wrap: wrap;
+      }
+
+      .grid.grid-cols-6 {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+
+      table.table-auto {
+        font-size: 0.9rem;
+      }
+
+      table th,
+      table td {
+        padding: 0.6rem 0.4rem !important;
+      }
+
+      .overflow-x-auto {
+        margin: 1rem auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-me {
+        padding: 2rem 0.75rem !important;
+      }
+
+      .about-me h2 {
+        font-size: 1.5rem !important;
+      }
+
+      .about-me h3 {
+        font-size: 1.1rem !important;
+      }
+
+      .flex.justify-center.items-center.space-x-10 {
+        gap: 1.5rem !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
+      }
+
+      .grid.grid-cols-6 {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1.5rem !important;
+      }
+
+      .tech-item {
+        transform: scale(0.95);
+      }
+
+      .tech-item:hover {
+        transform: scale(1.05);
+      }
+
+      table.table-auto {
+        font-size: 0.8rem;
+        width: 100%;
+      }
+
+      table th,
+      table td {
+        padding: 0.5rem 0.3rem !important;
+        border: 1px solid !important;
+      }
+
+      .overflow-x-auto {
+        margin: 1rem -1rem;
+        padding: 0 1rem;
+      }
+
+      .dark-theme table {
+        border-color: rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about-me {
+        padding: 1.5rem 0.5rem !important;
+      }
+
+      .about-me h2 {
+        font-size: 1.3rem !important;
+      }
+
+      .about-me h3 {
+        font-size: 0.95rem !important;
+      }
+
+      .about-me p {
+        font-size: 0.8rem !important;
+      }
+
+      .flex.justify-center.items-center.space-x-10 {
+        gap: 0.75rem !important;
+        flex-wrap: wrap;
+      }
+
+      .grid.grid-cols-6 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
+      }
+
+      .tech-item {
+        transform: scale(0.75);
+      }
+
+      .tech-item img {
+        width: 14px !important;
+        height: 14px !important;
+      }
+
+      .tech-item p {
+        font-size: 0.6rem !important;
+      }
+
+      table.table-auto {
+        font-size: 0.6rem;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+      }
+
+      table th,
+      table td {
+        padding: 0.3rem 0.15rem !important;
+      }
+
+      .overflow-x-auto {
+        margin: 0.75rem auto;
+        padding: 0;
+        width: 100%;
+      }
+    }
+
+    /* Modal Responsive Styles */
+    .hidden.fixed.inset-0 {
+      padding: 0;
+    }
+
+    .hidden.fixed.inset-0>div {
+      background-color: white;
+      color: #333;
+      width: 100%;
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 0.5rem;
+    }
+
+    .hidden.fixed.inset-0>div h3 {
+      color: #1f2937 !important;
+      font-weight: 600;
+    }
+
+    .hidden.fixed.inset-0>div .text-gray-700 {
+      color: #4b5563 !important;
+    }
+
+    .hidden.fixed.inset-0>div p {
+      color: #4b5563 !important;
+    }
+
+    .hidden.fixed.inset-0>div ul,
+    .hidden.fixed.inset-0>div li {
+      color: #4b5563 !important;
+    }
+
+    .hidden.fixed.inset-0>div .leading-relaxed {
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hidden.fixed.inset-0 {
+        padding: 0.5rem;
+      }
+
+      .hidden.fixed.inset-0>div {
+        max-width: 95vw;
+        padding: 1rem !important;
+        width: 100%;
+      }
+
+      .hidden.fixed.inset-0>div .text-2xl {
+        font-size: 1.25rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .text-lg {
+        font-size: 0.9rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .space-y-4 {
+        gap: 0.75rem !important;
+      }
+
+      .hidden.fixed.inset-0>div ul {
+        font-size: 0.85rem !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hidden.fixed.inset-0 {
+        padding: 0.5rem;
+      }
+
+      .hidden.fixed.inset-0>div {
+        max-width: 100%;
+        width: 100%;
+        padding: 1rem !important;
+        border-radius: 0.5rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .text-2xl {
+        font-size: 1.1rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .text-lg {
+        font-size: 0.8rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .space-y-4 {
+        gap: 0.5rem !important;
+      }
+
+      .hidden.fixed.inset-0>div ul {
+        font-size: 0.8rem !important;
+        padding-left: 1rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .flex.justify-center.gap-4 {
+        gap: 0.5rem !important;
+        flex-wrap: wrap;
+      }
+
+      .hidden.fixed.inset-0>div .flex.justify-center.gap-4 a {
+        width: 36px !important;
+        height: 36px !important;
+        padding: 0.5rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .flex.justify-center.gap-4 svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+
+      .hidden.fixed.inset-0>div .absolute {
+        top: 0.5rem !important;
+        right: 0.5rem !important;
+        font-size: 1.5rem !important;
+      }
+
+      .hidden.fixed.inset-0>div .mb-6 {
+        margin-bottom: 0.75rem !important;
+      }
+    }
+
+    /* Projects carousel styles */
+    #projects-viewport {
+      overflow: hidden;
+    }
+
+    #projects-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.35s ease;
+      will-change: transform;
+      padding: 1rem 0;
+    }
+
+    /* Responsive card sizing: 1 per small, 2 per medium, 3 per large screens — larger visuals */
+    #projects-track .project-item {
+      flex: 0 0 calc(100% / 2);
+      box-sizing: border-box;
+      padding: 0.25rem;
+    }
+
+    /* Make the image container taller so cards look more prominent */
+    #projects-track .project-item>div {
+      height: 16rem;
+      /* similar to Tailwind's h-64 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background-color: #f3f4f6;
+    }
+
+    /* Ensure images fill the space nicely */
+    #projects-track .project-item img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+    }
+
+    /* Slightly larger title for better readability */
+    #projects-track .project-item p {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--Text-color);
+      word-break: break-word;
+    }
+
+    @media (max-width: 1024px) {
+      #projects-track .project-item {
+        flex: 0 0 calc(100% / 2);
+      }
+
+      #projects-track .project-item>div {
+        height: 14rem;
+      }
+
+      #projects-track .project-item p {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #projects-track {
+        gap: 1rem;
+        padding: 0.75rem 0;
+      }
+
+      #projects-track .project-item {
+        flex: 0 0 100%;
+      }
+
+      #projects-track .project-item>div {
+        height: 12rem;
+      }
+
+      #projects-track .project-item p {
+        font-size: 0.9rem;
+        margin-top: 0.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #projects-track {
+        gap: 0.75rem;
+      }
+
+      #projects-track .project-item>div {
+        height: 10rem;
+      }
+
+      #projects-track .project-item p {
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+      }
+    }
+
+    #projects-track .project-item p {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Desktop: show 3 columns */
+    @media (min-width: 1024px) {
+      #projects-track .project-item {
+        flex: 0 0 calc(100% / 3);
+      }
+    }
+
+    #projects {
+      padding: 2.5rem 2rem;
+    }
+
+    #projects h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .relative {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 1024px) {
+      #projects {
+        padding: 2rem 1.5rem;
+      }
+
+      #projects h2 {
+        font-size: 2rem !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #projects {
+        padding: 1.5rem 1rem;
+      }
+
+      #projects h2 {
+        font-size: 1.7rem !important;
+        margin-bottom: 1.25rem;
+      }
+
+      .relative {
+        margin: 0 -0.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #projects {
+        padding: 1rem 0.75rem;
+      }
+
+      #projects h2 {
+        font-size: 1.4rem !important;
+        margin-bottom: 1rem;
+      }
+
+      .relative {
+        margin: 0;
+      }
+
+      #projects-viewport {
+        margin: 0 0.25rem !important;
+      }
+    }
+
+    /* Mobile: single column and slightly smaller images */
+    @media (max-width: 768px) {
+      #projects-track .project-item {
+        flex: 0 0 100%;
+      }
+
+      #projects-track .project-item>div {
+        height: 12rem;
+        /* similar to Tailwind's h-48 on small screens */
+      }
+    }
+
+    /* Prev/Next buttons */
+    .projects-nav-btn {
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .projects-nav-btn:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .projects-nav-btn:disabled {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .projects-nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="nav-logo">
+        <h1>Portofolio.</h1>
+      </div>
+
+      <div class="toggle-btn" id="btn">
+        <span id="btntext">Dark Mode</span>
+        <img src="image/moon.png" alt="moon-icon" id="btnicon" />
+      </div>
+
+
+    </nav>
+  </header>
+
+  <main>
+    <br><br>
+    <section class="home">
+      <div class="animate-in"></div>
+      <div class="home-detail animate-in">
+        <h1><span id="typing-hello"></span></h1>
+        <h2><span id="typing-title"></span></h2>
+        <p id="typing-desc"></p>
+        <div class="hirae-me flex justify-start gap-4 mt-4 ml-4">
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/rizky-apryadi" target="_blank"
+            class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.451 20.452h-3.554v-5.412c0-1.291-.023-2.951-1.799-2.951-1.798 0-2.073 1.402-2.073 2.852v5.511h-3.552v-11.999h3.412v1.641h.048c.475-.9 1.637-1.85 3.369-1.85 3.603 0 4.269 2.37 4.269 5.451v6.757zm-15.451-13.453c-1.146 0-2.077-.931-2.077-2.078 0-1.145.931-2.076 2.077-2.076 1.147 0 2.078.931 2.078 2.076 0 1.147-.931 2.078-2.078 2.078zm1.776 13.453h-3.553v-11.999h3.553v11.999zm16.223-20.452h-20c-1.104 0-2 .896-2 2v20c0 1.104.896 2 2 2h20c1.104 0 2-.896 2-2v-20c0-1.104-.896-2-2-2z" />
+            </svg>
+          </a>
+          <script>
+            const text = "I'am Rizky Apryadi";
+            const typingName = document.getElementById("typing-name");
+            let idx = 0;
+            function typeEffect() {
+              if (idx < text.length) {
+                typingName.textContent += text.charAt(idx);
+                idx++;
+                setTimeout(typeEffect, 100);
+              }
+            }
+            typeEffect();
+          </script>
+
+          <!-- GitHub -->
+          <a href="https://github.com/RizkyApryadi" target="_blank"
+            class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M12 0c-6.6 0-12 5.4-12 12 0 5.3 3.4 9.8 8.1 11.4.6.1.8-.3.8-.7v-2.5c-3.3.7-4-1.6-4-1.6-.5-1.3-1.2-1.7-1.2-1.7-.9-.6 0-.6 0-.6 1.1-.1 2.4 1.1 2.4 1.1 1.8 3.1 4.7 2.2 5.8 1.7.2-1.3.7-2.2 1.3-2.7-2.9-.3-5.9-1.5-5.9-6.7 0-1.5.5-2.7 1.5-3.6-.2-.3-.7-1.5-.3-3.2 0 0 1.1-.3 3.5 1.1 1-.3 2.1-.4 3.1-.4s2.1.1 3.1.4c2.4-1.4 3.5-1.1 3.5-1.1.3 1.7-.1 2.9-.3 3.2 1 .9 1.5 2.1 1.5 3.6 0 5.3-3 6.4-5.9 6.7.7.6 1.3 1.6 1.3 2.9v4.3c0 .4.2.8.8.7 4.7-1.6 8.1-6.1 8.1-11.4 0-6.6-5.4-12-12-12z" />
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/6282272139162" target="_blank"
+            class="bg-green-500 text-white p-3 rounded-full hover:bg-green-600 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.627 0-12 5.372-12 12 0 2.117.553 4.166 1.609 5.972l-1.694 5.713 5.828-1.53c1.708.935 3.652 1.445 5.735 1.445 6.627 0 12-5.372 12-12s-5.373-12-12-12zm0 22c-1.817 0-3.597-.475-5.162-1.371l-.369-.211-3.461.908.999-3.362-.24-.376c-.996-1.565-1.526-3.37-1.526-5.188 0-5.514 4.486-10 10-10 5.514 0 10 4.486 10 10s-4.486 10-10 10zm4.411-6.389c-.243-.123-1.443-.712-1.667-.793-.224-.082-.387-.123-.551.123-.164.243-.635.793-.779.956-.143.164-.287.185-.53.062-.243-.123-1.026-.378-1.954-1.204-.723-.644-1.211-1.44-1.354-1.683-.143-.243-.015-.375.108-.498.111-.11.243-.286.365-.429.12-.14.16-.237.243-.395.082-.164.041-.308-.02-.429-.062-.123-.547-1.317-.749-1.805-.197-.473-.398-.41-.547-.418l-.463-.008c-.16 0-.418.062-.637.308-.219.247-.827.807-.827 1.963s.847 2.277.965 2.434c.118.164 1.67 2.548 4.041 3.573.566.245 1.008.391 1.354.5.57.182 1.09.156 1.5.094.457-.069 1.443-.59 1.647-1.16.205-.572.205-1.064.143-1.16-.062-.097-.219-.156-.463-.279z" />
+            </svg>
+          </a>
+
+          <!-- Gmail -->
+          <a href="https://mail.google.com/mail/?view=cm&to=riskiapriadi42@gmail.com" target="_blank"
+            class="bg-white border border-gray-300 p-3 rounded-full hover:bg-gray-100 transition-colors flex items-center justify-center">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4BWLt8CTFOuirhulgwhurnl0Yp3n3WVzMYg&s"
+              alt="Gmail" class="w-6 h-6">
+          </a>
+
+
+        </div>
+
+
+      </div>
+      <div class="home-img animate-in">
+        <img src="image/pp.png" alt="Baim-Photo" />
+      </div>
+    </section>
+
+    <br><br><br><br><br>
+
+    <hr class="border-1 border-black my-5">
+
+    <div id="about-me">
+      <section
+        class="about-me py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-800 text-gray-800 dark:text-white">
+        <div class="container mx-auto text-center max-w-6xl px-4">
+          <h2 class="text-2xl sm:text-3xl font-semibold mb-4">About Me</h2>
+
+          <div class="1">
+            <h3 class="text-2xl font-medium mb-3">My Education?</h3>
+            <div class="overflow-x-auto">
+              <table class="table-auto mx-auto text-lg text-left border-2 border-gray-300">
+                <thead>
+                  <tr>
+                    <th class="border-2 border-gray-300 py-2 px-4">School/University</th>
+                    <th class="border-2 border-gray-300 py-2 px-4">Years</th>
+                    <th class="border-2 border-gray-300 py-2 px-4">Major</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Pendidikan SMA -->
+                  <tr>
+                    <td class="border-2 border-gray-300 py-2 px-4">SMAN 2 Balige</td>
+                    <td class="border-2 border-gray-300 py-2 px-4">2020 - 2023</td>
+                    <td class="border-2 border-gray-300 py-2 px-4">Natural Sciences Major</td>
+                  </tr>
+
+                  <!-- Pendidikan Perguruan Tinggi -->
+                  <tr>
+                    <td class="border-2 border-gray-300 py-2 px-4">Institut Teknologi Del</td>
+                    <td class="border-2 border-gray-300 py-2 px-4">2023 - Now</td>
+                    <td class="border-2 border-gray-300 py-2 px-4">Information Of Technology</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="2 mt-10">
+            <h3 class="text-2xl font-medium mb-3">My Skills?</h3>
+
+            <div class="front-end" id="frontend">
+              <h3 class="text-xl font-medium mb-3">Languange:</h3>
+              <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-10 px-2 sm:px-4">
+                <!-- HTML -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg"
+                    alt="HTML Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">HTML</p>
+                </div>
+                <!-- CSS -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg"
+                    alt="CSS Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">CSS</p>
+                </div>
+                <!-- JavaScript -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="image/Javascript.png" alt="JavaScript Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">JavaScript</p>
+                </div>
+                <!-- PHP -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg" alt="PHP Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">PHP</p>
+                </div>
+
+                <!-- Go/Golang -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg" alt="Go Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Go/Golang</p>
+                </div>
+
+                <!-- C -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="image/C.png " alt="C Logo" class="w-18 h-16 mb-2 object-contain">
+                  <p class="text-lg font-medium">C</p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="2 mt-10">
+              <h3 class="text-xl font-medium mb-3">Framework:</h3>
+              <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-10 px-2 sm:px-4">
+                <!-- Laravel -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://laravel.com/img/logomark.min.svg" alt="Laravel Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Laravel</p>
+                </div>
+
+                <!-- Bootstrap -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png"
+                    alt="Bootstrap Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Bootstrap</p>
+                </div>
+
+
+                <!-- TailwindCSS -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Tailwind_CSS_Logo.svg"
+                    alt="TailwindCSS Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">TailwindCSS</p>
+                </div>
+
+                <!-- React.js -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React.js Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">React.js</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="2 mt-10">
+              <h3 class="text-xl font-medium mb-3">Database:</h3>
+              <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-10 px-2 sm:px-4">
+                <!-- MySQL -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg"
+                    alt="MySQL Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">MySQL</p>
+                </div>
+
+                <!-- PostgreSQL -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original-wordmark.svg"
+                    alt="PostgreSQL Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">PostgreSQL</p>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="mt-10">
+              <h3 class="text-xl font-medium mb-3 text-center">Tools:</h3>
+
+              <!-- Baris Pertama -->
+              <div
+                class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-6 justify-items-center px-2 sm:px-4">
+                <!-- Visual Studio Code -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                    alt="Visual Studio Code Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">VS Code</p>
+                </div>
+
+                <!-- Git -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Git</p>
+                </div>
+
+                <!-- ChatGPT -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="ChatGPT Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">ChatGPT</p>
+                </div>
+
+                <!-- GitHub -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">GitHub</p>
+                </div>
+
+                <!-- Microsoft Word -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Microsoft_Word_logo_%282013-2019%29.png"
+                    alt="Microsoft Word Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Word</p>
+                </div>
+
+                <!-- Microsoft Excel -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img
+                    src="https://static.vecteezy.com/system/resources/thumbnails/027/179/363/small/microsoft-excel-icon-logo-symbol-free-png.png"
+                    alt="Microsoft Excel Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Excel</p>
+                </div>
+              </div>
+
+              <!-- Baris Kedua (Center Alignment) -->
+              <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-10 mt-6 px-2 sm:px-4">
+                <!-- Microsoft PowerPoint -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://cdn.pixabay.com/photo/2021/01/30/12/18/powerpoint-5963677_1280.png"
+                    alt="Microsoft PowerPoint Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">PowerPoint</p>
+                </div>
+
+                <!-- Discord -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img src="https://brandeps.com/logo-download/D/Discord-logo-01.png" alt="Discord Logo"
+                    class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Discord</p>
+                </div>
+
+                <!-- Gather -->
+                <div
+                  class="tech-item flex flex-col items-center transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-gray-800">
+                  <img
+                    src="https://media.licdn.com/dms/image/v2/C560BAQHGULe0A_1mHg/company-logo_200_200/company-logo_200_200/0/1630662342584/gathertown_logo?e=2147483647&v=beta&t=V7RJJtGmLhHZFQtIR-jErAuhFJJPHD9B6mENuP74liU"
+                    alt="Gather Logo" class="w-20 h-20 mb-2 object-contain">
+                  <p class="text-lg font-medium">Gather</p>
+                </div>
+              </div>
+            </div>
+
+
+            <br><br><br>
+      </section>
+    </div>
+
+    <hr class="border-1 border-black my-5">
+
+    <div id="project">
+      <section id="projects" class="py-10 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold mb-4 text-center">My Experience</h2>
+
+        <div class="relative">
+          <button id="projects-prev"
+            class="projects-nav-btn absolute left-0 top-1/2 -translate-y-1/2 z-20 ml-2">❮</button>
+
+          <div id="projects-viewport" class="mx-6">
+            <div id="projects-track">
+              <!-- PA PSW -->
+              <button id="btnp1"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/pa-psw.jpg" alt="Proyek 1" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Rancang Bangun Website Wisata TaraBunga</p>
+              </button>
+
+              <!-- PA Akhir -->
+              <button id="btnp2"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/pa-akhir.jpg" alt="Proyek 2" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Rancang Bangun Website SMKN 2 Balige</p>
+              </button>
+
+              <!-- PA Bootcamp -->
+              <button id="btnp3"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/PA-bootcamp.jpg" alt="Proyek 3" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Proyek Akhir Bootcamp (Laravel Development)</p>
+              </button>
+
+              <!-- IOT -->
+              <button id="btn-iot"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/IOT Proyek.jpg" alt="Proyek IOT" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Sistem Gestur Tangan untuk Interaksi Virtual</p>
+              </button>
+
+              <!-- PAM -->
+              <button id="btn-pam"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/pam.jpg" alt="Proyek PAM" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Pengembangan Aplikasi Luminous (E-Commerce Perhiasan)
+                </p>
+              </button>
+
+              <!-- SBD -->
+              <button id="btn-sbd"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/SBD.png" alt="Proyek SBD" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Project Database Sistem Pengelolaan Inventaris
+                  Gudang</p>
+              </button>
+
+              <!-- PA2 -->
+              <button id="btn-pa2"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/PA-2.jpg" alt="Proyek PA2" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">E-Learning SMAN1 Parmaksian</p>
+              </button>
+
+              <!-- TA -->
+              <!-- <button id="btn-ta"
+                class="project-item cursor-pointer transform transition-transform hover:scale-105 flex flex-col items-center">
+                <div class="w-full h-48 flex justify-center items-center bg-gray-90 rounded-lg">
+                  <img src="image/ta.jpg" alt="Proyek TA" class="max-h-full max-w-full">
+                </div>
+                <p class="mt-4 text-center text-lg font-medium">Project TA</p>
+              </button> -->
+            </div>
+          </div>
+
+          <button id="projects-next"
+            class="projects-nav-btn absolute right-0 top-1/2 -translate-y-1/2 z-20 mr-2">❯</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-psw" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+        <!-- Close Button -->
+        <button id="close-modal-psw"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+
+        <!-- Modal Header -->
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Rancang Bangun Website Wisata Tara Bunga</h3>
+        </div>
+
+        <!-- Modal Content -->
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini dibuat untuk memperkenalkan Desa Tarabunga beserta berbagai destinasi wisatanya. Melalui website
+            ini, diharapkan wisatawan dapat mengetahui informasi wisata Tarabunga secara lebih lengkap, termasuk lokasi
+            serta karakteristik dari setiap tempat wisata.
+
+            Website ini dibangun menggunakan HTML, Bootstrap, dan JavaScript, sehingga tampilan informasi dapat
+            ditampilkan secara responsif dan mudah diakses oleh pengguna.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini dikembangkan menggunakan teknologi:
+          </p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>HTML5</li>
+            <li>Bootstrap</li>
+            <li>JavaScript</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </div>
+
+
+    <!-- Modal PA1 -->
+    <div id="modal-pa" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+
+
+        <!-- Modal Header -->
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Rancang Bangun Website SMKN 2 Balige</h3>
+        </div>
+
+        <button id="close-modal-pa"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <!-- Modal Content -->
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini dikembangkan untuk mendukung sistem pembelajaran jarak jauh. Pada website ini terdapat tiga peran
+            utama, yaitu Admin, Guru, dan Siswa.
+
+            Admin bertanggung jawab mengelola seluruh sistem, termasuk pengaturan data pengguna dan kontrol fitur.
+
+            Guru dapat menambahkan materi pembelajaran serta membuat dan mengelola tugas.
+
+            Siswa dapat mengakses materi yang diberikan guru dan mengumpulkan tugas melalui form yang tersedia.
+
+            Setiap role memiliki fitur masing-masing dengan fungsi yang lebih luas sesuai kebutuhan pembelajaran daring.
+            Pengembangan website ini menggunakan konsep MVC (Model – View – Controller) untuk memastikan struktur sistem
+            lebih rapi, terorganisir, dan mudah dikembangkan.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini dikembangkan menggunakan teknologi:
+          </p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>TailwindCSS</li>
+            <li>JavaScript</li>
+            <li>MySQL</li>
+
+          </ul>
+          <!-- Buttons for Google Drive and GitHub -->
+          <div class="flex justify-center gap-4 mt-6">
+            <!-- Google Drive Button -->
+            <a href="https://drive.google.com/file/d/1Pm8277WVnDJigMwyOcivde-ZPDB3i1P_/view?usp=drive_link"
+              target="_blank"
+              class="bg-white border border-gray-300 p-3 rounded-full hover:bg-gray-100 transition-colors flex items-center justify-center">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Google_Drive_logo.png" alt="Google Drive"
+                class="w-6 h-6">
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal  Bootcamp -->
+    <div id="modal-bootcamp"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+
+
+        <!-- Modal Header -->
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Proyek Akhir Bootcamp ( Laravel Development)</h3>
+        </div>
+
+        <button id="close-modal-bootcamp"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <!-- Modal Content -->
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini merupakan tugas akhir dari Bootcamp SanberCode pada bidang Laravel Development. Website ini
+            dibuat sebagai syarat kelulusan untuk menyelesaikan kelas terakhir dalam bootcamp tersebut.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            Proyek ini dikembangkan menggunakan teknologi:
+          </p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>PHP</li>
+            <li>JavaScript</li>
+            <li>CSS</li>
+            <li>Laravel</li>
+          </ul>
+        </div>
+        <!-- Buttons for Google Drive and GitHub -->
+        <div class="flex justify-center gap-4 mt-6">
+
+          <!-- GitHub Button -->
+          <a href="https://github.com/RizkyApryadi/Final-Proyek-Laravel-Sanbercode.git" target="_blank"
+            class="bg-black text-white p-3 rounded-full hover:bg-gray-800 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="white">
+              <path
+                d="M12 0c-6.6 0-12 5.4-12 12 0 5.3 3.4 9.8 8.1 11.4.6.1.8-.3.8-.7v-2.5c-3.3.7-4-1.6-4-1.6-.5-1.3-1.2-1.7-1.2-1.7-.9-.6 0-.6 0-.6 1.1-.1 2.4 1.1 2.4 1.1 1.8 3.1 4.7 2.2 5.8 1.7.2-1.3.7-2.2 1.3-2.7-2.9-.3-5.9-1.5-5.9-6.7 0-1.5.5-2.7 1.5-3.6-.2-.3-.7-1.5-.3-3.2 0 0 1.1-.3 3.5 1.1 1-.3 2.1-.4 3.1-.4s2.1.1 3.1.4c2.4-1.4 3.5-1.1 3.5-1.1.3 1.7-.1 2.9-.3 3.2 1 .9 1.5 2.1 1.5 3.6 0 5.3-3 6.4-5.9 6.7.7.6 1.3 1.6 1.3 2.9v4.3c0 .4.2.8.8.7 4.7-1.6 8.1-6.1 8.1-11.4 0-6.6-5.4-12-12-12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal IOT -->
+    <div id="modal-iot" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+        <button id="close-modal-iot"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Project IOT </h3>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">Pengembangan sistem IoT berbasis Computer Vision yang mampu
+            mendeteksi gestur tangan menggunakan kamera dan mengubahnya menjadi tindakan virtual secara real-time tanpa
+            memerlukan perangkat input tambahan seperti mouse atau touchscreen. Sistem bekerja dengan memanfaatkan
+            <b>OpenCV</b> untuk menangkap dan menampilkan video, serta <b>MediaPipe Hands</b> untuk mengenali 21 titik
+            koordinat tangan guna mendeteksi berbagai gestur seperti klik, gerakan horizontal dan vertikal, serta zoom.
+            Hasil deteksi gestur kemudian dikirimkan dalam bentuk data JSON ke antarmuka web melalui teknologi
+            <b>Server-Sent Events (SSE)</b> sehingga aksi dapat divisualisasikan secara langsung. Selain itu, koordinat
+            gestur yang terdeteksi disimpan ke dalam <b>database MySQL</b> sehingga dapat digunakan untuk analisis atau
+            pengembangan lebih lanjut. Melalui integrasi teknologi ini, sistem mampu menghadirkan kontrol virtual yang
+            intuitif dan modern, serta berpotensi diterapkan dalam berbagai bidang seperti kontrol perangkat IoT,
+            presentasi tanpa alat bantu, gaming, dan asisten virtual berbasis gestur.
+          </p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>OpenCV</li>
+            <li>Mediapipe Hands</li>
+            <li>Flask (Python)</li>
+            <li>Server-Sent Events (SSE)</li>
+            <li>MySQL</li>
+            <li>HTML, CSS, JAVASCRIPT</li>
+          </ul>
+        </div>
+
+        <!-- GitHub link for IOT modal (bottom) -->
+        <div class="mt-6 flex justify-center">
+          <a href="https://github.com/IOT-D3TI23/Proyek-Kelompok-IOTERS.git" target="_blank"
+            aria-label="Open GitHub repository (IOT)"
+            class="inline-flex items-center gap-2 px-3 py-2 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="white"
+              aria-hidden="true">
+              <path
+                d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.61-4.033-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.304.762-1.604-2.665-.303-5.466-1.333-5.466-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.51 11.51 0 0 1 3.003-.404c1.018.005 2.043.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.874.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.431.372.815 1.102.815 2.222v3.293c0 .319.218.694.825.576C20.565 21.796 24 17.299 24 12c0-6.627-5.373-12-12-12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal PAM -->
+    <div id="modal-pam" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+        <button id="close-modal-pam"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Pengembangan Aplikasi Luminous (E-Commerce
+            Perhiasan)</h3>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">Luminous adalah aplikasi mobile berbasis Flutter yang berfungsi
+            sebagai platform e-commerce dengan fitur inti seperti registrasi pengguna, login, daftar produk, detail
+            produk, sistem favorit, keranjang belanja, hingga proses checkout. Selain itu, aplikasi ini juga dilengkapi
+            dengan modul admin yang memungkinkan pengelolaan produk secara penuh, termasuk CRUD data, upload gambar,
+            serta monitoring pesanan secara real-time. Aplikasi ini terhubung dengan Firebase Firestore/Realtime
+            Database, sehingga proses pembaruan produk dan status pesanan dapat berlangsung secara cepat dan seamless
+            antara pengguna dan admin.</p>
+          <p class="text-gray-700 leading-relaxed">Teknologi yang digunakan:</p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>Firebase</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal SBD -->
+    <div id="modal-sbd" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+        <button id="close-modal-sbd"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">Proyek Database Sistem Pengelolaan Inventaris
+            Gudang</h3>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">Proyek ini merupakan implementasi Advanced Database menggunakan
+            PostgreSQL untuk membangun sistem yang mampu memonitor persediaan barang di gudang secara otomatis. Sistem
+            dirancang untuk membantu pengelolaan stok dengan memberikan peringatan ketika stok habis, menerapkan trigger
+            untuk mencegah nilai stok negatif, serta menambahkan fitur web scraping harga dari e-commerce sebagai
+            referensi perbandingan harga barang. Proyek ini menjadi studi kasus utama dalam penilaian UAS praktikum
+            Sistem Basis Data yang berfokus pada penerapan konsep database tingkat lanjut dalam sebuah sistem informasi.
+          </p>
+          <p class="text-gray-700 leading-relaxed">Sebagai pendukung pengembangan, proyek ini menggunakan Trello,
+            GitHub, dan Docs untuk memastikan kolaborasi yang terstruktur dan terdokumentasi dengan baik. Trello
+            digunakan sebagai alat task management berbasis Kanban untuk membagi tugas, mengatur progres kerja, dan
+            mengawasi timeline pengerjaan proyek secara teratur. GitHub berperan sebagai repository versi kode yang
+            memungkinkan kolaborasi dalam penulisan program basis data, penggunaan branching, pull request, serta
+            pencadangan kode secara aman. Sementara itu, Docs digunakan untuk penyusunan dokumentasi proyek secara
+            real-time, termasuk perancangan database, penjelasan fitur sistem, flow kerja, serta pembuatan laporan akhir
+            sehingga seluruh anggota tim dapat berkontribusi dengan mudah dan terstruktur.
+          </p>
+          <p class="text-gray-700 leading-relaxed">Teknologi yang digunakan:</p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>PostgreSQL</li>
+            <li>Trello</li>
+            <li>GitHub</li>
+            <li>Docs</li>
+          </ul>
+          <!-- Trello mini-project image + caption -->
+          <div class="mt-4 flex flex-col items-center gap-2">
+            <img id="trello-img" src="image/Trello.jpg" alt="Trello Mini Proyek"
+              class="w-48 h-auto rounded-md shadow-md object-cover cursor-pointer" />
+            <p class="text-sm text-gray-600">Trello Mini Proyek SBD</p>
+            <a href="https://github.com/RizkyApryadi/Mini---Proyek-SBD.git" target="_blank"
+              aria-label="Buka repo GitHub"
+              class="mt-2 inline-flex items-center justify-center w-10 h-10 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="white"
+                aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.61-4.033-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.304.762-1.604-2.665-.303-5.466-1.333-5.466-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.51 11.51 0 0 1 3.003-.404c1.018.005 2.043.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.874.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.431.372.815 1.102.815 2.222v3.293c0 .319.218.694.825.576C20.565 21.796 24 17.299 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal PA2 -->
+    <div id="modal-pa2" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4">
+      <div
+        class="bg-white w-full max-w-md sm:max-w-lg rounded-lg shadow-lg p-4 sm:p-6 relative max-h-[90vh] overflow-y-auto">
+        <button id="close-modal-pa2"
+          class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 font-bold text-2xl transition-colors">&times;</button>
+
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-gray-800 text-center">E-Learning SMAN1 Parmaksian</h3>
+        </div>
+
+        <div class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">Proyek ini merupakan pengembangan sistem E-Learning SMAN 1 Parmaksian
+            yang dibangun menggunakan Laravel sebagai platform utama untuk mengelola seluruh fitur pembelajaran seperti
+            manajemen mata pelajaran, tugas, materi, nilai, serta autentikasi pengguna. Selain sistem elearning, proyek
+            ini juga menyediakan website informasi public sebelum login yang dikembangkan menggunakan React.js, dan
+            terhubung ke backend melalui API Laravel sehingga data dapat ditampilkan secara dinamis. Kedua platform,
+            baik Laravel maupun React.js, menggunakan Tailwind CSS untuk memastikan tampilan yang konsisten, modern, dan
+            responsif. Seluruh tampilan antarmuka dalam proyek ini dirancang terlebih dahulu menggunakan Figma sehingga
+            pengembangan mengikuti layout UI/UX yang terstruktur dan efektif. Pengembangan proyek ini juga menggunakan
+            GitHub sebagai version control dan repository, yang memungkinkan kolaborasi tim lebih terstruktur serta
+            memudahkan proses deployment dan maintenance. Proyek ini menghasilkan sistem e-learning terintegrasi dengan
+            website informasi sekolah yang responsif, profesional, dan user-friendly. </p>
+          <p class="text-gray-700 leading-relaxed">Teknologi yang digunakan:</p>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li>Laravel</li>
+            <li>ReactJs</li>
+            <li>Tailwind CSS</li>
+            <li>Figma</li>
+            <li>API Laravel</li>
+            <li>MySQL</li>
+            <li>GitHub</li>
+          </ul>
+          <div class="mt-4 flex justify-center">
+            <a href="https://github.com/RizkyApryadi/PA2-BE.git" target="_blank" aria-label="Buka repo GitHub PA2"
+              class="inline-flex items-center justify-center w-10 h-10 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="white"
+                aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.61-4.033-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.775.42-1.304.762-1.604-2.665-.303-5.466-1.333-5.466-5.931 0-1.31.468-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.51 11.51 0 0 1 3.003-.404c1.018.005 2.043.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.653.243 2.874.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.804 5.625-5.475 5.921.431.372.815 1.102.815 2.222v3.293c0 .319.218.694.825.576C20.565 21.796 24 17.299 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </main>
+
+  <style>
+    .animate-in {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1);
+      will-change: opacity, transform;
+    }
+    .animate-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+  <script>
+    // Intersection Observer for home section animation & typing effect (once)
+    document.addEventListener("DOMContentLoaded", function () {
+      const animatedEls = document.querySelectorAll('.animate-in');
+      let typingDone = false;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // Typing effect only for home-detail, only once
+            if (entry.target.classList.contains('home-detail') && !typingDone) {
+              startTypingHome(() => { typingDone = true; });
+            }
+            // Jika sudah pernah typing, pastikan text tetap ada
+            if (entry.target.classList.contains('home-detail') && typingDone) {
+              setHomeText();
+            }
+          } else {
+            entry.target.classList.remove('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+      animatedEls.forEach(el => observer.observe(el));
+    });
+
+    // Typing effect for home-detail
+    const helloText = "Hello! I'm Rizky Apryadi";
+    const titleText = "Software Engineer";
+    const descText = "I am a student majoring in Information Technology at IT Del, specializing in Software Engineering. With a strong foundation in web development, I have developed expertise in using Laravel and PHP to build dynamic and efficient websites. My academic journey has given me the opportunity to apply my technical skills in real projects, including the successful completion of a web development project as part of the Final Project 1 course at my campus. I am continuously learning and exploring new tools, frameworks, and best practices to stay up-to-date in the fast-evolving field of back-end development.";
+
+    let typingTimeouts = [];
+    function typeText(element, text, speed, callback) {
+      element.textContent = "";
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          typingTimeouts.push(setTimeout(type, speed));
+        } else if (callback) {
+          callback();
+        }
+      }
+      type();
+    }
+
+    function startTypingHome(doneCallback) {
+      // Prevent double typing
+      if (document.getElementById('typing-hello').textContent) return;
+      typeText(document.getElementById('typing-hello'), helloText, 60, function() {
+        typeText(document.getElementById('typing-title'), titleText, 60, function() {
+          typeText(document.getElementById('typing-desc'), descText, 18, function() {
+            if (doneCallback) doneCallback();
+          });
+        });
+      });
+    }
+    function setHomeText() {
+      document.getElementById('typing-hello').textContent = helloText;
+      document.getElementById('typing-title').textContent = titleText;
+      document.getElementById('typing-desc').textContent = descText;
+    }
+    // Theme
+    const btn = document.getElementById("btn");
+    const btntext = document.getElementById("btntext");
+    const body = document.body;
+
+    btn.addEventListener("click", () => {
+      body.classList.toggle("dark-theme");
+      if (body.classList.contains("dark-theme")) {
+        btntext.textContent = "Light Mode";
+        document.getElementById("btnicon").src = "image/light.png";
+      } else {
+        btntext.textContent = "Dark Mode";
+        document.getElementById("btnicon").src = "image/moon.png";
+      }
+    });
+
+    // PSW
+    const btnP1 = document.getElementById('btnp1');
+    const modalPSW = document.getElementById('modal-psw');
+    const closeModal = document.getElementById('close-modal-psw');
+
+    if (btnP1 && modalPSW) {
+      btnP1.addEventListener('click', () => {
+        modalPSW.classList.remove('hidden');
+      });
+    }
+
+    if (closeModal && modalPSW) {
+      closeModal.addEventListener('click', () => {
+        modalPSW.classList.add('hidden');
+      });
+    }
+
+    if (modalPSW) {
+      modalPSW.addEventListener('click', (event) => {
+        if (event.target === modalPSW) {
+          modalPSW.classList.add('hidden');
+        }
+      });
+    }
+
+    // Proyek Akhir
+    const btnP2 = document.getElementById('btnp2');
+    const modalPA = document.getElementById('modal-pa');
+    const closeModalPA = document.getElementById('close-modal-pa');
+
+    btnP2.addEventListener('click', () => {
+      modalPA.classList.remove('hidden');
+    });
+
+    closeModalPA.addEventListener('click', () => {
+      modalPA.classList.add('hidden');
+    });
+
+    modalPA.addEventListener('click', (event) => {
+      if (event.target === modalPA) {
+        modalPA.classList.add('hidden');
+      }
+    });
+
+
+    // Bootcamp
+    const btnP3 = document.getElementById('btnp3');
+    const modalBootcamp = document.getElementById('modal-bootcamp');
+    const closeModalBootcamp = document.getElementById('close-modal-bootcamp');
+
+    btnP3.addEventListener('click', () => {
+      modalBootcamp.classList.remove('hidden');
+    });
+
+    closeModalBootcamp.addEventListener('click', () => {
+      modalBootcamp.classList.add('hidden');
+    });
+
+
+    modalBootcamp.addEventListener('click', (event) => {
+      if (event.target === modalBootcamp) {
+        modalBootcamp.classList.add('hidden');
+      }
+    });
+
+    // Open handlers for new project buttons
+    const btnIOT = document.getElementById('btn-iot');
+    const btnPAM = document.getElementById('btn-pam');
+    const btnSBD = document.getElementById('btn-sbd');
+    const btnPA2 = document.getElementById('btn-pa2');
+    const btnTA = document.getElementById('btn-ta');
+
+    const modalIOT = document.getElementById('modal-iot');
+    const modalPAM = document.getElementById('modal-pam');
+    const modalSBD = document.getElementById('modal-sbd');
+    const modalPA2 = document.getElementById('modal-pa2');
+    const modalTA = document.getElementById('modal-ta');
+
+    if (btnIOT && modalIOT) btnIOT.addEventListener('click', () => modalIOT.classList.remove('hidden'));
+    if (btnPAM && modalPAM) btnPAM.addEventListener('click', () => modalPAM.classList.remove('hidden'));
+    if (btnSBD && modalSBD) btnSBD.addEventListener('click', () => modalSBD.classList.remove('hidden'));
+    if (btnPA2 && modalPA2) btnPA2.addEventListener('click', () => modalPA2.classList.remove('hidden'));
+    if (btnTA && modalTA) btnTA.addEventListener('click', () => modalTA.classList.remove('hidden'));
+
+    // Handlers for new modals (IOT, PAM, SBD, PA2, TA)
+    const closeModalIOT = document.getElementById('close-modal-iot');
+    if (closeModalIOT && modalIOT) closeModalIOT.addEventListener('click', () => modalIOT.classList.add('hidden'));
+    if (modalIOT) modalIOT.addEventListener('click', (e) => { if (e.target === modalIOT) modalIOT.classList.add('hidden'); });
+
+    const closeModalPAM = document.getElementById('close-modal-pam');
+    if (closeModalPAM && modalPAM) closeModalPAM.addEventListener('click', () => modalPAM.classList.add('hidden'));
+    if (modalPAM) modalPAM.addEventListener('click', (e) => { if (e.target === modalPAM) modalPAM.classList.add('hidden'); });
+
+    const closeModalSBD = document.getElementById('close-modal-sbd');
+    if (closeModalSBD && modalSBD) closeModalSBD.addEventListener('click', () => modalSBD.classList.add('hidden'));
+    if (modalSBD) modalSBD.addEventListener('click', (e) => { if (e.target === modalSBD) modalSBD.classList.add('hidden'); });
+
+    const closeModalPA2 = document.getElementById('close-modal-pa2');
+    if (closeModalPA2 && modalPA2) closeModalPA2.addEventListener('click', () => modalPA2.classList.add('hidden'));
+    if (modalPA2) modalPA2.addEventListener('click', (e) => { if (e.target === modalPA2) modalPA2.classList.add('hidden'); });
+
+    const closeModalTA = document.getElementById('close-modal-ta');
+    if (closeModalTA && modalTA) closeModalTA.addEventListener('click', () => modalTA.classList.add('hidden'));
+    if (modalTA) modalTA.addEventListener('click', (e) => { if (e.target === modalTA) modalTA.classList.add('hidden'); });
+
+    // Projects carousel (show 3 at a time, responsive)
+    (function () {
+      const viewport = document.getElementById('projects-viewport');
+      const track = document.getElementById('projects-track');
+      const prev = document.getElementById('projects-prev');
+      const next = document.getElementById('projects-next');
+      if (!viewport || !track || !prev || !next) return;
+
+      const items = Array.from(track.querySelectorAll('.project-item'));
+
+      function visibleCount() {
+        const w = window.innerWidth;
+        if (w >= 1024) return 3;
+        if (w >= 640) return 2;
+        return 1;
+      }
+
+      let index = 0;
+
+      function updateButtons() {
+        const vis = visibleCount();
+        prev.disabled = index <= 0;
+        next.disabled = index >= items.length - vis;
+      }
+
+      function updateTrack() {
+        const vis = visibleCount();
+        const itemWidth = viewport.clientWidth / vis;
+        // Get gap from computed style
+        const gapPx = parseFloat(getComputedStyle(track).gap) || 0;
+        let maxIndex = Math.max(0, items.length - vis);
+        if (index > maxIndex) index = maxIndex;
+        // Offset: itemWidth * index + gap * index
+        let offset = index * itemWidth + index * gapPx;
+        track.style.transform = `translateX(${-offset}px)`;
+      }
+
+      next.addEventListener('click', () => {
+        const vis = visibleCount();
+        if (index < items.length - vis) index++;
+        updateTrack();
+        updateButtons();
+      });
+
+      prev.addEventListener('click', () => {
+        if (index > 0) index--;
+        updateTrack();
+        updateButtons();
+      });
+
+      window.addEventListener('resize', () => {
+        // clamp index
+        const vis = visibleCount();
+        if (index > items.length - vis) index = Math.max(0, items.length - vis);
+        updateTrack();
+        updateButtons();
+      });
+
+      // initial
+      updateTrack();
+      updateButtons();
+    })();
+
+
+    document.getElementById('scrollToHome').addEventListener('click', function (event) {
+      event.preventDefault(); // Mencegah default behavior dari anchor link
+      document.querySelector('.home-detail').scrollIntoView({
+        behavior: 'smooth' // Efek scroll yang halus
+      });
+    });
+
+    document.querySelector('.link a[href="#"]').addEventListener('click', function (event) {
+      event.preventDefault(); // Mencegah default behavior dari anchor link
+      document.getElementById('about-me').scrollIntoView({
+        behavior: 'smooth' // Efek scroll yang halus
+      });
+    });
+
+  </script>
+  <!-- Lightbox for Trello image -->
+  <div id="trello-lightbox" class="hidden fixed inset-0 z-50 items-center justify-center bg-black bg-opacity-90 p-4">
+    <button id="trello-lightbox-close" class="absolute top-6 right-6 text-white text-3xl leading-none">&times;</button>
+    <div class="flex items-center justify-center w-full h-full">
+      <img id="trello-lightbox-img" src="" alt="Trello Mini Proyek"
+        class="max-w-full max-h-full rounded-md shadow-lg" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const thumb = document.getElementById('trello-img');
+      const lightbox = document.getElementById('trello-lightbox');
+      const lbImg = document.getElementById('trello-lightbox-img');
+      const lbClose = document.getElementById('trello-lightbox-close');
+
+      if (!thumb || !lightbox || !lbImg) return;
+
+      function openLightbox(src, alt) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lightbox.classList.remove('hidden');
+        // make it use flex layout
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      thumb.addEventListener('click', () => openLightbox(thumb.src, thumb.alt));
+
+      // close handlers
+      lbClose && lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === lbImg) {
+          // clicking the backdrop or image will close
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
